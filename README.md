@@ -1,5 +1,11 @@
 <h1 align="center">Ghost of Yōtei on AnyPS5</h1>
 
+**Rust and Vulkan development** · [Roadmap and first test](docs/dev/YOTEI.md) · [Contributor workflow](AGENTS.md)
+
+This branch starts from the [November 17 AnyPS5 renderer](https://github.com/Celegans12/AnyPS5-Ghost-of-Yotei/tree/169a6723a9a0ed35058fc6e681f6f06a4761a7a0). The screenshots, results and setup below describe the original C++ build.
+
+## Original Yōtei branch
+
 <p align="center"><b>A test branch of <a href="https://github.com/boykopovar/AnyPS5">AnyPS5</a> that runs Ghost of Yōtei (PPSA26344) into the open world.</b><br>
 <sub>Branch <code>yotei/best</code> on Celegans12/AnyPS5-Ghost-of-Yotei · progress thread: <a href="https://github.com/boykopovar/AnyPS5/discussions/675">discussion #675</a> · <a href="#run-it">run it</a> · <a href="#updates">updates</a></sub></p>
 

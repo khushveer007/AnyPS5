@@ -1,5 +1,14 @@
 # AGENTS.md
 
+## Yōtei Rust and Vulkan work
+
+- Use the [backend roadmap](docs/dev/YOTEI.md#milestones) on `yotei/rust-vulkan`. Start with the requested task or the first unchecked milestone. Keep the C++ renderer available for comparison and keep the graphics path independent of Kyty.
+- Work on one measurable change at a time with one agent by default. Read only the relevant [subsystem guidance](docs/dev/YOTEI.md#working-by-subsystem). Use the smallest reproducer that exercises the change.
+- Check the result against the reference. For changes to unsafe Rust, ownership or synchronization, review failure paths and resource lifetimes before merging.
+- Mark a milestone complete only when its acceptance check passes. Report the test command, result, and any hardware checks still needed. Keep game files, captures, saves, and caches outside Git.
+
+## AnyPS5 conventions
+
 AnyPS5 relinks PS5 executables into native Linux or Windows programs that run against reimplemented system libraries; it is not an emulator. The rules are [CONTRIBUTING.md](CONTRIBUTING.md) and [CONVENTIONS](docs/dev/CONVENTIONS.md); these are the ones agents break.
 
 - No comments in code, except `#endif`, namespace ends, and the licence and copyright notice of code adapted from an upstream source (for example ICU or WebRTC). That notice stays verbatim at the top of the file, with a link to the pinned upstream commit. Attribution facts and known gaps still go in `docs/dev/debt/<library>.md`.
