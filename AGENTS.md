@@ -4,8 +4,10 @@
 
 - On a fresh session or after a context reset, run `python3 tools/yotei_resume.py` from the root. It reads the [handoff](docs/dev/yotei/STATE.md), [roadmap](docs/dev/YOTEI.md#milestones), Git status and recent commits. Reconcile stale state with the actual diff, including staged and untracked work. Preserve unrelated edits. The current user request takes priority.
 - For investigations use [research](.agents/skills/yotei-research/SKILL.md), [debugging](.agents/skills/yotei-debug/SKILL.md) or [benchmarking](.agents/skills/yotei-benchmark/SKILL.md) as needed. Search prior [findings](docs/dev/yotei/FINDINGS.md) and [decisions](docs/dev/yotei/DECISIONS.md) by task or symptom. Keep the C++ reference and the Kyty-independent graphics path.
-- [Checkpoint](docs/dev/YOTEI.md#saving-progress) after a meaningful result, a blocker or a change of direction, and before pausing. Keep one current handoff. Record failed experiments and their evidence while they are fresh.
-- Work on one measurable change at a time with one agent by default. Read only the relevant [subsystem guidance](docs/dev/YOTEI.md#working-by-subsystem). Use the smallest reproducer that exercises the change.
+- [Plan](.agents/skills/yotei-plan/SKILL.md) one measurable change. Replan when evidence invalidates a step. Check earlier failures before retrying. [Review](.agents/skills/yotei-review/SKILL.md) the integrated change and its acceptance evidence.
+- Use [subagents](docs/dev/YOTEI.md#subagents) for independent work or a focused second review when useful. Give each a bounded task and disjoint files. Keep small tasks solo. No nested delegation or simultaneous runs on the benchmark machine.
+- The lead alone updates shared memory, commits and publishes. Subagents return evidence and uncertainties. The lead resolves conflicting findings and [checkpoints](.agents/skills/yotei-checkpoint/SKILL.md) before long runs, after results or blockers, and before pausing. Use the [versioned save procedure](docs/dev/YOTEI.md#saving-progress).
+- Read only the relevant [subsystem guidance](docs/dev/YOTEI.md#working-by-subsystem). Use the smallest reproducer that exercises the change.
 - Check the result against the reference. For changes to unsafe Rust, ownership or synchronization, review failure paths and resource lifetimes before merging.
 - Mark a milestone complete only when its acceptance check passes. Report the test command, result, and any hardware checks still needed. Keep game files, captures, saves, and caches outside Git.
 

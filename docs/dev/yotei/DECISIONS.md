@@ -9,3 +9,7 @@ Keep the [November 17 source](https://github.com/Celegans12/AnyPS5-Ghost-of-Yote
 ## GPU-001 graphics API
 
 Use Vulkan through Rust's `ash` bindings on Windows x64. The [existing renderer](../ARCHITECTURE.md#graphics) already consumes SPIR-V. Reassess the API if a reproducible driver limitation prevents correct execution or measurements identify a bottleneck specific to Vulkan.
+
+## GPU-001 shared memory
+
+Keep one lead writer for all four records. Independent agents can investigate or test separate changes and return their results. Validate the handoff against a version of the records before replacement. This detects stale saves within a checkout. Git still needs to reconcile independently edited branches.

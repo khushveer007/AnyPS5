@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yōtei Review"
+  short_description: "Check a renderer change against its acceptance test"
+  default_prompt: "Use $yotei-review to check this renderer change against the reference and identify the strongest remaining gap."

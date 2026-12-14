@@ -5,7 +5,7 @@ description: Reproduce and isolate Yōtei crashes, hangs, rendering mismatches, 
 
 # Isolate the first failure
 
-Check [prior findings](../../../docs/dev/yotei/FINDINGS.md) for the symptom. Pin the revision, input, expected output, actual output and first failing frame or submission. Record hardware, driver, cache state and reproduction rate where they affect the result.
+Search for the symptom, symbol and previous attempts. Reuse evidence from failed experiments that still applies. Before retrying one, name the changed condition or the uncertainty about the earlier run that the retry will test. Pin the revision, input, expected output, actual output and first failing frame or submission. Record hardware, driver, cache state and reproduction rate where they affect the result. [Prior findings](../../../docs/dev/yotei/FINDINGS.md)
 
 Choose the smallest boundary that reproduces the failure.
 
@@ -15,4 +15,6 @@ Choose the smallest boundary that reproduces the failure.
 
 Test one explanation at a time. For a requested fix, demonstrate that a focused case fails before the change and passes afterward. For GPU work, follow [validation checks](../../../docs/dev/BUILD.md#repeated-vulkan-validation) and inspect loader and validation output. Treat skipped cases as unverified.
 
-Save the minimal reproduction, ruled-out explanations, and remaining uncertainty in the findings register. If interrupted, put the next discriminating test in the [handoff](../../../docs/dev/yotei/STATE.md).
+If an independent inspection could narrow the search, the lead can give a subagent one artifact and one check, such as tracing the lifetime of a failing buffer through fence completion. Subagents report the revision, command or source location, result and limits only to the lead. The lead alone delegates and writes shared project memory.
+
+When results disagree, check the first failure signature and conditions before treating them as the same bug. Record the minimal reproduction, ruled-out explanations and unresolved discrepancies in findings. Put the next test that distinguishes them in the handoff. [Saving progress](../../../docs/dev/YOTEI.md#saving-progress)

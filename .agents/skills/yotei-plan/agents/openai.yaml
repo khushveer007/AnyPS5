@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yōtei Planning"
+  short_description: "Plan a measurable renderer change"
+  default_prompt: "Use $yotei-plan to choose the next measurable renderer change and define its acceptance check."

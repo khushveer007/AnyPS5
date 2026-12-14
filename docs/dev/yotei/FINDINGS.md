@@ -17,3 +17,7 @@ At `169a6723a9`, the [synthetic shader](../../../core/libs/prx/libSceAgcDriver/t
 The [comparison tool](../../../tools/performance_compare.py) can check recorded configuration but cannot verify that the scenes match. Record the save location, camera, workload and measurement window for both runs. Keep actual saves and traces outside the repository.
 
 With the synthetic window summary in [the comparison tests](../../../tools/tests/test_performance_compare.py), `trace_digest.py` on JSONL exited successfully with no intervals. It reads only periodic records in that mode. Pass the matching compressed trace to inspect a frame window.
+
+## GPU-001 interrupted checkpoint
+
+The original resume helper at `19cdcce657` accepted a heading alone and could omit a malformed open item while reporting completion. A second check showed that checking only the state file during a save missed a concurrent findings edit. [Regression tests](../../../tools/tests/test_yotei_resume.py) cover both failure modes and recovery after interrupted writes.

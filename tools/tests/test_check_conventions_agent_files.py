@@ -19,7 +19,7 @@ class AgentFileTests(unittest.TestCase):
                 self.assertIs(allowed_notes(name), False)
 
     def test_yotei_skills(self):
-        for name in ("research", "debug", "benchmark"):
+        for name in ("plan", "research", "debug", "benchmark", "review", "checkpoint"):
             self.assertIs(allowed_notes(f".agents/skills/yotei-{name}/SKILL.md"), True)
         self.assertIs(allowed_notes(".agents/skills/yotei-debug/notes.md"), False)
         self.assertIs(allowed_notes(".agents/skills/other/SKILL.md"), False)

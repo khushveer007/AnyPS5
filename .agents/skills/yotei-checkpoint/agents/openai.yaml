@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yōtei Checkpoint"
+  short_description: "Save and recover a validated project handoff"
+  default_prompt: "Use $yotei-checkpoint to check the branch, preserve evidence and save the next action for a fresh session."

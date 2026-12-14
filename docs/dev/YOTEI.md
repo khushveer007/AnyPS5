@@ -4,29 +4,47 @@ Target Windows x64. Keep the AnyPS5 relinker, system libraries, AGC command deco
 
 ## Resuming work
 
-Run `python3 tools/yotei_resume.py` (or `py -3 tools/yotei_resume.py` on Windows) from the repository root. This local, read-only command prints Git status, recent commits, the [current handoff](yotei/STATE.md) and the active acceptance check. Without Python, use `git status -sb`, `git log -3 --oneline` and read the handoff and matching milestone below.
+Run `python3 tools/yotei_resume.py` from the repository root (`py -3` on Windows). It prints Git status, recent commits, a checkpoint version, the [handoff](yotei/STATE.md) and the active acceptance check. Keep the version for saving. If Python is unavailable, read the handoff and matching milestone and check Git manually.
 
-If interrupted, inspect `git diff`, `git diff --cached` and relevant untracked files. Check whether the last reported result still applies to this revision. Resolve conflicts between the handoff and the code before continuing. A separate checkout can only recover work that reached the shared branch.
+After interruption, compare `git status -sb`, `git diff`, `git diff --cached`, untracked work and `git log -3 --oneline` with the last verified result. Recheck the claim if the code has moved. A valid checkpoint detects changed records but cannot establish that a written claim is true. A separate clone sees only published commits.
 
 ## Saving progress
 
-- Replace the short [state and handoff](yotei/STATE.md) when the next action changes. Keep the heading in the form `# GPU-001 · Ready` with the active ID. Include progress, relevant files, last command and result, blockers, and one concrete next action. Identify uncommitted work that a successor should preserve.
-- Record discoveries and unsuccessful experiments in [findings](yotei/FINDINGS.md). Preserve the evidence, what was ruled out and when it would be worth retrying. Put adopted design choices and their rationale in [decisions](yotei/DECISIONS.md). Link relevant entries from the handoff.
-- When the acceptance check passes, tick the milestone and move the handoff to the next open item. Use `# Complete` only when all items pass. Run the resume command to check consistency. Include the checkpoint with the corresponding changes when committing. Keep credentials, private paths, proprietary files and raw traces out of shared records.
+The lead records progress as each meaningful result lands, before switching experiments, on blockers and before pausing. This limits the work lost to unexpected context resets. Keep credentials, private paths, proprietary data and raw traces outside Git.
+
+1. Search [findings](yotei/FINDINGS.md) by milestone, symptom and symbol. Record new evidence, including failed experiments and what would justify retrying. Document adopted changes in [decisions](yotei/DECISIONS.md). For conflicting results keep both sources, conditions and the test that can resolve them. Flag disputed claims in the handoff until tested.
+2. Use one line per milestone in the format below. Only tick an item after its check passes. If new evidence invalidates a completed step, reopen it, identify affected downstream steps and revise the next action. Validate planned edits against existing work.
+3. Copy [STATE.md](yotei/STATE.md) into a private draft such as `build-yotei/next.md`. Use a heading like `# GPU-001 · Ready` with status `Ready`, `Running`, `Blocked` or `In review`. Keep the five labeled fields in order, one line each, and the handoff heading. Include changed paths, tests and results, unresolved risks and the exact next action. Use `# Complete` with only Progress and Verified when every item is checked. The tool regenerates the footer.
+4. Save with the version from resume, replacing `VERSION` in the command below. The version covers the handoff, roadmap, findings and decisions. If any changed, rerun resume, review the changes and reconcile your draft before using the newly printed version. The read check can flag a stale handoff during an intentional update.
+5. Run resume again and review the diff. Include the checkpoint with the corresponding changes when committing. Only the handoff is replaced atomically. Save the other documents before sealing it.
+
+```sh
+python3 tools/yotei_resume.py --save build-yotei/next.md --expect VERSION
+python3 tools/yotei_resume.py
+```
+
+If `STATE.md.tmp` remains, check for a live writer. After it stops, move the temporary file to a separate recovery draft and inspect both versions. If a record is missing or unreadable, preserve any damaged copy and restore readable UTF-8 from a known good revision before resuming. Use `git show HEAD:docs/dev/yotei/STATE.md` to inspect the committed handoff. Preserve newer edits. Saving remains a local operation.
+
+## Subagents
+
+Use one lead. For substantial work, delegate independent research, a minimized reproduction, a bounded implementation or a fresh review when that saves time. Keep simple tasks local. Give each subagent the question, revision, relevant files, expected evidence and stopping point. Assign disjoint write scopes. Only one runner uses the benchmark machine at a time.
+
+Subagents report results, changed paths, commands, failed attempts and uncertainty. They do not spawn workers, write shared records, commit or publish. The lead checks the combined diff and reruns affected tests. Reconcile contradictory reports before changing the plan. Record outstanding work in the handoff before a long run. A fresh agent should check for work in progress before repeating it.
 
 ## Skills
 
-Invoke a skill by name in Codex or follow the linked procedure in another agent. Load only what the current investigation needs.
+Use only the steps needed. A typical loop is plan, research uncertainties, implement, debug failures, benchmark performance changes, review, then checkpoint. Save progress during the loop too. Invoke by name or follow the linked procedure.
 
 | Task | Example request |
 | --- | --- |
+| [Planning](../../.agents/skills/yotei-plan/SKILL.md) | `$yotei-plan Revise the next step after a failed experiment.` |
 | [Research](../../.agents/skills/yotei-research/SKILL.md) | `$yotei-research Check whether the existing compute fixture can verify GPU output.` |
 | [Debugging](../../.agents/skills/yotei-debug/SKILL.md) | `$yotei-debug Isolate why the last word differs for a partial workgroup.` |
 | [Benchmarking](../../.agents/skills/yotei-benchmark/SKILL.md) | `$yotei-benchmark Compare two runs and flag mismatched settings or scene changes.` |
+| [Review](../../.agents/skills/yotei-review/SKILL.md) | `$yotei-review Check readback correctness and resource lifetimes.` |
+| [Checkpoint](../../.agents/skills/yotei-checkpoint/SKILL.md) | `$yotei-checkpoint Save results, blockers and the next test.` |
 
 ## Milestones
-
-Use the active handoff first. If none exists, start with the first unchecked item.
 
 - [x] **GPU-000 · Reference inputs.** Run the five CPU capture checks below with the pinned Vulkan headers.
 - [ ] **GPU-001 · Rust compute.** Dispatch a synthetic integer transform on a Windows Vulkan compute queue. Compare every output word with a CPU reference, including a partial final workgroup. Fail on missing Vulkan, mismatches or validation errors.
