@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yōtei Research"
+  short_description: "Check renderer claims against code and specs"
+  default_prompt: "Use $yotei-research to investigate a Yōtei renderer question and identify the smallest test that could settle it."

@@ -1,6 +1,8 @@
 <h1 align="center">Ghost of Yōtei on AnyPS5</h1>
 
-**Rust and Vulkan development** · [Roadmap and first test](docs/dev/YOTEI.md) · [Contributor workflow](AGENTS.md)
+**Rust and Vulkan development** · [Current handoff](docs/dev/yotei/STATE.md) · [Roadmap](docs/dev/YOTEI.md#milestones) · [Skills](docs/dev/YOTEI.md#skills) · [Contributor workflow](AGENTS.md)
+
+To resume in a fresh session, run `python3 tools/yotei_resume.py` from the repository root.
 
 This branch starts from the [November 17 AnyPS5 renderer](https://github.com/Celegans12/AnyPS5-Ghost-of-Yotei/tree/169a6723a9a0ed35058fc6e681f6f06a4761a7a0). The screenshots, results and setup below describe the original C++ build.
 

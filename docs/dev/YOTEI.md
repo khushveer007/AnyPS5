@@ -2,9 +2,31 @@
 
 Target Windows x64. Keep the AnyPS5 relinker, system libraries, AGC command decoding and SPIR-V recompiler. Implement one graphics operation at a time in Rust using `ash`. The [November 17 C++ implementation](https://github.com/Celegans12/AnyPS5-Ghost-of-Yotei/tree/169a6723a9a0ed35058fc6e681f6f06a4761a7a0) supplies the reference behavior. Neither graphics path needs Kyty.
 
+## Resuming work
+
+Run `python3 tools/yotei_resume.py` (or `py -3 tools/yotei_resume.py` on Windows) from the repository root. This local, read-only command prints Git status, recent commits, the [current handoff](yotei/STATE.md) and the active acceptance check. Without Python, use `git status -sb`, `git log -3 --oneline` and read the handoff and matching milestone below.
+
+If interrupted, inspect `git diff`, `git diff --cached` and relevant untracked files. Check whether the last reported result still applies to this revision. Resolve conflicts between the handoff and the code before continuing. A separate checkout can only recover work that reached the shared branch.
+
+## Saving progress
+
+- Replace the short [state and handoff](yotei/STATE.md) when the next action changes. Keep the heading in the form `# GPU-001 · Ready` with the active ID. Include progress, relevant files, last command and result, blockers, and one concrete next action. Identify uncommitted work that a successor should preserve.
+- Record discoveries and unsuccessful experiments in [findings](yotei/FINDINGS.md). Preserve the evidence, what was ruled out and when it would be worth retrying. Put adopted design choices and their rationale in [decisions](yotei/DECISIONS.md). Link relevant entries from the handoff.
+- When the acceptance check passes, tick the milestone and move the handoff to the next open item. Use `# Complete` only when all items pass. Run the resume command to check consistency. Include the checkpoint with the corresponding changes when committing. Keep credentials, private paths, proprietary files and raw traces out of shared records.
+
+## Skills
+
+Invoke a skill by name in Codex or follow the linked procedure in another agent. Load only what the current investigation needs.
+
+| Task | Example request |
+| --- | --- |
+| [Research](../../.agents/skills/yotei-research/SKILL.md) | `$yotei-research Check whether the existing compute fixture can verify GPU output.` |
+| [Debugging](../../.agents/skills/yotei-debug/SKILL.md) | `$yotei-debug Isolate why the last word differs for a partial workgroup.` |
+| [Benchmarking](../../.agents/skills/yotei-benchmark/SKILL.md) | `$yotei-benchmark Compare two runs and flag mismatched settings or scene changes.` |
+
 ## Milestones
 
-The first unchecked item is the next task. Each item includes its acceptance check.
+Use the active handoff first. If none exists, start with the first unchecked item.
 
 - [x] **GPU-000 · Reference inputs.** Run the five CPU capture checks below with the pinned Vulkan headers.
 - [ ] **GPU-001 · Rust compute.** Dispatch a synthetic integer transform on a Windows Vulkan compute queue. Compare every output word with a CPU reference, including a partial final workgroup. Fail on missing Vulkan, mismatches or validation errors.

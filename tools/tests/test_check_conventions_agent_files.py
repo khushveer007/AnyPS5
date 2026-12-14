@@ -18,6 +18,12 @@ class AgentFileTests(unittest.TestCase):
                 self.assertIs(allowed_notes(f"docs/dev/{name}"), False)
                 self.assertIs(allowed_notes(name), False)
 
+    def test_yotei_skills(self):
+        for name in ("research", "debug", "benchmark"):
+            self.assertIs(allowed_notes(f".agents/skills/yotei-{name}/SKILL.md"), True)
+        self.assertIs(allowed_notes(".agents/skills/yotei-debug/notes.md"), False)
+        self.assertIs(allowed_notes(".agents/skills/other/SKILL.md"), False)
+
     def test_only_the_root_agents_file_is_allowed(self):
         self.assertIs(allowed_notes("AGENTS.md"), True)
         for path in ("agents.md", "Agents.md", "docs/dev/AGENTS.md", "core/AGENTS.md", "tools/agents.md"):

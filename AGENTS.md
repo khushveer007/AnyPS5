@@ -2,7 +2,9 @@
 
 ## Yōtei Rust and Vulkan work
 
-- Use the [backend roadmap](docs/dev/YOTEI.md#milestones) on `yotei/rust-vulkan`. Start with the requested task or the first unchecked milestone. Keep the C++ renderer available for comparison and keep the graphics path independent of Kyty.
+- On a fresh session or after a context reset, run `python3 tools/yotei_resume.py` from the root. It reads the [handoff](docs/dev/yotei/STATE.md), [roadmap](docs/dev/YOTEI.md#milestones), Git status and recent commits. Reconcile stale state with the actual diff, including staged and untracked work. Preserve unrelated edits. The current user request takes priority.
+- For investigations use [research](.agents/skills/yotei-research/SKILL.md), [debugging](.agents/skills/yotei-debug/SKILL.md) or [benchmarking](.agents/skills/yotei-benchmark/SKILL.md) as needed. Search prior [findings](docs/dev/yotei/FINDINGS.md) and [decisions](docs/dev/yotei/DECISIONS.md) by task or symptom. Keep the C++ reference and the Kyty-independent graphics path.
+- [Checkpoint](docs/dev/YOTEI.md#saving-progress) after a meaningful result, a blocker or a change of direction, and before pausing. Keep one current handoff. Record failed experiments and their evidence while they are fresh.
 - Work on one measurable change at a time with one agent by default. Read only the relevant [subsystem guidance](docs/dev/YOTEI.md#working-by-subsystem). Use the smallest reproducer that exercises the change.
 - Check the result against the reference. For changes to unsafe Rust, ownership or synchronization, review failure paths and resource lifetimes before merging.
 - Mark a milestone complete only when its acceptance check passes. Report the test command, result, and any hardware checks still needed. Keep game files, captures, saves, and caches outside Git.
@@ -15,7 +17,7 @@ AnyPS5 relinks PS5 executables into native Linux or Windows programs that run ag
 - An export you cannot implement calls `NotImplemented_nid_no_patch(__func__)`; never return a made-up success.
 - Implement the function for every input. Never special-case a value, ID or path seen in one title's trace; if the general behaviour is unknown, throw and record it in `docs/dev/debt/<library>.md`.
 - New third-party code is a submodule at `3rdparty/<name>`: add its `.gitmodules` entry (`git submodule add <url> 3rdparty/<name>`) and build it from source with CMake. Never `find_package` or copy sources in.
-- Known gaps go in `docs/dev/debt/<library>.md`, added, changed or removed through a fragment in `docs/dev/debt/changes/` ([format](docs/dev/TechnicalDebt.md#fragments)); notes, reports and logs go in the pull request. Add no other files.
+- Known gaps go in `docs/dev/debt/<library>.md`, added, changed or removed through a fragment in `docs/dev/debt/changes/` ([format](docs/dev/TechnicalDebt.md#fragments)). Keep the fork's concise handoff, findings and decisions in `docs/dev/yotei/`. Keep raw reports and logs out of the repository.
 - Commit subjects and PR titles are Conventional Commits.
 - PR body: copy [the template](.github/pull_request_template.md), keep every line, tick every box, and fill `What`, `Tested`, `Depends on` (#N or none), `Fixes` (Fixes #N or none), `Unblocks` (title ID and discussion, or none), `GPUs tested` (AGC, shader recompiler, VideoOut; otherwise n/a) and `AI-assisted` (yes or no).
 - Before starting a function run `python3 tools/pr_overlap.py --names <function>`; before pushing run `python3 tools/check_conventions.py --base origin/main`; before opening run `python3 tools/pr_overlap.py --branch <branch>`.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yōtei Benchmarks"
+  short_description: "Compare matching GPU runs and check frame times"
+  default_prompt: "Use $yotei-benchmark to compare a candidate with a baseline and check the rendered output and frame times."

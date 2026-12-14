@@ -1,0 +1,4 @@
+interface:
+  display_name: "Yōtei Debugging"
+  short_description: "Reproduce and isolate a renderer failure"
+  default_prompt: "Use $yotei-debug to isolate the first incorrect result and verify a focused fix."

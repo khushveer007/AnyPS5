@@ -80,6 +80,8 @@ The [pull request template](.github/pull_request_template.md) is the checklist f
 
 ## Documentation
 
+The Yōtei fork keeps its [shared checkpoint and evidence](docs/dev/YOTEI.md#saving-progress) under `docs/dev/yotei/`. The three [project skills](docs/dev/YOTEI.md#skills) live in `.agents/skills/`.
+
 Text in the repository is dry, strict and concise. Record known gaps, unknown NIDs and signatures in [technical debt](docs/dev/TechnicalDebt.md) instead of new files. An entry states the gap first (what differs from the console, what is unverified, what throws) and describes the implemented behaviour only as far as the gap needs it. A pull request that closes a gap removes its entry, or cuts it to what is still open, instead of rewriting it to describe the corrected behaviour. An entry goes in `docs/dev/debt/<name>.md`, named after the first `core/` path it links (`<name>` for `core/libs/prx/<name>/...`, otherwise for `core/<name>/...`), under the same `###` sections as the index; entries that link neither stay in the index. A pull request whose `TechnicalDebt.md` change conflicts after the split rebases and runs `python3 tools/debt_split.py resolve` during the stopped rebase, which moves its added, edited and removed entries to their files; `python3 tools/debt_split.py split` moves entries left in the index.
 
 ## Maintainer scripts

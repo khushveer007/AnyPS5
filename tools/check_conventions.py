@@ -28,7 +28,7 @@ RULES = {
     "title-specific": ("error", "CONTRIBUTING.md#code", "Implement the general behaviour, not what one title needs; title-specific code belongs in its sce_module"),
     "extension": ("error", "CONTRIBUTING.md#code", "Avoid non-standard extensions where standard C++ is enough"),
     "alignment": ("error", "CONTRIBUTING.md#code", "MinGW GCC rejects static objects aligned above 8192 bytes; align a larger block at run time inside a bigger buffer"),
-    "notes-file": ("error", "CONTRIBUTING.md#branches-and-pull-requests", "Notes, investigation and agent files go in the pull request, not in the repository; only the root AGENTS.md is allowed"),
+    "notes-file": ("error", "CONTRIBUTING.md#documentation", "Keep investigation logs in the pull request. Agent instructions belong in the root AGENTS.md or the three Yōtei project skills"),
     "binary": ("error", "docs/dev/CONVENTIONS.md", "Only UTF-8 text files in the repository; images go in the gist comments"),
     "ci-gate": ("error", "CONTRIBUTING.md#build-and-test", "A job that runs for pull requests needs a file filter: paths on the pull_request trigger, or needs eligibility and an if on its outputs"),
     "doc-link": ("error", "CONTRIBUTING.md#documentation", "Relative link to a file that does not exist"),
@@ -761,6 +761,9 @@ def nid_symbols(text):
 
 
 def allowed_notes(path):
+    if path in {".agents/skills/yotei-research/SKILL.md", ".agents/skills/yotei-debug/SKILL.md",
+                ".agents/skills/yotei-benchmark/SKILL.md"}:
+        return True
     p = PurePosixPath(path)
     if p.name.lower() in AGENT_FILES:
         return path == "AGENTS.md"
